@@ -258,3 +258,13 @@ NVIDIA SOMA Retargeter is developed by NVIDIA and distributed separately under A
 Bandit's RP1-derived geometry, custom assets and textures may have their own redistribution conditions. **Do not assume the code license automatically covers every mesh, texture, or contributed motion.** Maintainers should verify the rights and license notices before publishing new assets or creating a blanket repository license.
 
 **Build it. Move it. Make it yours.**
+## License and Third-Party Assets
+
+Bandit-authored installation scripts, tests and documentation are released under the [MIT License](LICENSE). **This does not automatically cover every asset in the repository.** Bandit's registered robot package includes RP1-derived geometry and custom Bandit visual parts whose individual redistribution terms must be verified. See [LICENSES.md](LICENSES.md) for asset provenance, upstream license references and outstanding checks.
+
+NVIDIA SOMA is an external dependency licensed by NVIDIA; its example BVH/CSV data has separate evaluation-only terms and is **not distributed by Bandit**. Community-submitted motions must include clear ownership and redistribution permission.
+
+## How to Contribute
+
+Start in [GitHub Discussions](https://github.com/banditteam/bandit-soma-integration/discussions) for questions, ideas and demos; use [Issues](https://github.com/banditteam/bandit-soma-integration/issues) for bugs and planned improvements; use [Pull Requests](https://github.com/banditteam/bandit-soma-integration/pulls) to submit working code, configuration improvements, tutorials and motion contributions. Please read [CONTRIBUTING.md](CONTRIBUTING.md) and include tested commands plus asset/motion licensing information with your PR.
+

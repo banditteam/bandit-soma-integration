@@ -1,0 +1,48 @@
+name: Propose a motion contribution
+description: Propose a new original or permissibly licensed motion for Bandit.
+title: "[Motion] "
+labels: ["motion-contribution"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Share your motion idea or preview here. Do not upload third-party BVH files without distribution rights. If the motion is ready to merge, open a pull request with provenance and reproducibility details.
+  - type: input
+    id: name
+    attributes:
+      label: Motion name
+      placeholder: e.g. two-arm-wave
+    validations:
+      required: true
+  - type: dropdown
+    id: status
+    attributes:
+      label: Motion format / progress
+      options:
+        - Idea only
+        - Video or demonstration
+        - SOMA-compatible BVH
+        - Robot CSV exported
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Source, ownership and distribution rights
+      description: Identify the author, source and license/permission, and whether consent is needed.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What should Bandit do?
+      description: Link a screenshot/video and describe the intended movement and any known failures.
+    validations:
+      required: true
+  - type: textarea
+    id: reproducibility
+    attributes:
+      label: Reproduction details (if tested)
+      description: Bandit/SOMA revisions, FPS, frame count, GPU and steps.
+    validations:
+      required: false
