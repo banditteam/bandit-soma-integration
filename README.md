@@ -4,7 +4,7 @@
 
 Bandit is a community-built humanoid robot designed to evolve through shared experimentation. This integration brings **Bandit's textured 24-degree-of-freedom RP1.3.2 model** into [NVIDIA SOMA Retargeter](https://github.com/NVIDIA/soma-retargeter), so contributors can turn *SOMA-compatible* human motion into robot joint trajectories without manually animating every joint.
 
-Start with a known-good walking animation, explore different movements, improve the retargeting configuration, and contribute to Bandit's growing open-source motion library.
+**Bring your own motion:** select any **SOMA-compatible BVH file** from your computer using **BVH Motion → Load**, retarget it to Bandit, and save the robot animation as CSV. **NVIDIA sample motions are optional first-run examples, not the only supported input.** See [Bring Your Own BVH](docs/bring-your-own-bvh.md).
 
 **Bandit SOMA is a starting point, not a finished motion-control system.** Generated animations are **kinematic**. A motion that looks good in the viewer is **not** proof that Bandit can execute it safely or balance on physical hardware.
 
@@ -26,7 +26,7 @@ Your first contribution can be a reproducible test, a mapping improvement, a new
 | **Bandit robot model** | 24-DoF URDF, 3D mechanical meshes, custom head/chest/tail, and texture atlas. |
 | **SOMA registration** | `manifest.json` and saved scaler, retargeter, and post-processing configurations. |
 | **Installer** | Copies Bandit's registration into a separate NVIDIA SOMA checkout. |
-| **Launcher** | Opens NVIDIA's viewer with the tested NVIDIA Warp MathDx compatibility fallback. |
+| **Launcher** | PowerShell wrapper and Python runner open NVIDIA's viewer with the tested Warp MathDx compatibility fallback. |
 | **Validation tools** | Check that the robot, textures, mappings, and registry are discoverable. |
 | **Documentation** | First motion, BVH compatibility, troubleshooting, and contribution guidance. |
 
@@ -167,11 +167,15 @@ The first run may compile GPU kernels, so let the retarget complete without repe
 
 ## Bring Your Own Motion
 
-**Supported input:** A `.bvh` compatible with NVIDIA's **SOMA human skeleton**. Arbitrary BVH files from other motion-capture tools are **not interchangeable**: changing an FBX to a BVH does not convert the underlying skeleton. An incompatible skeleton may look stretched or misaligned in the viewer.
+**The intended use is your own human motion.** The **BVH Motion → Load** file picker accepts a local file from **any folder**; it does not require a motion to be included with this repository or with NVIDIA's samples. Choose `bandit`, load your BVH, verify the yellow human, click **Retarget**, and **CSV Motion → Save**.
 
-Start with the upstream walking example to verify the installation. For original motion contributions, include the origin, licensing/consent information, frame rate, source skeleton, and screenshots or an output CSV showing the result. See [CONTRIBUTING.md](CONTRIBUTING.md).
+**Supported input:** A `.bvh` compatible with NVIDIA's **SOMA human skeleton**. Arbitrary BVH files from other motion-capture tools are **not interchangeable**: changing an FBX to BVH does not convert the underlying skeleton. An incompatible skeleton may appear stretched or misaligned. This is a local file-picker workflow, not a hosted video/BVH upload platform.
 
-Do **not** assume that ordinary phone video, Rokoko FBX, or an arbitrary `.bvh` can be loaded directly. Video reconstruction and cross-skeleton conversion are outside the current v1 scope of this repository.
+Use `scripts/check-bvh.py` for an optional structural comparison with an upstream SOMA reference. A matching hierarchy does not prove all rotations, coordinates or scales are valid.
+
+**[Bring Your Own BVH — full contributor guide](docs/bring-your-own-bvh.md)** explains the workflow, the optional check and current limitations.
+
+NVIDIA's included walk is an **optional first-run sanity check**, subject to its own license; original contributions should use motions the contributor is entitled to share. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Validate and Improve Motions
 
@@ -192,6 +196,8 @@ bandit-soma-integration/
 ├── scripts/
 │   ├── install.ps1
 │   ├── launch.ps1
+│   ├── run_soma.py
+│   ├── check-bvh.py
 │   ├── smoke-test.ps1
 │   ├── build-package.ps1
 │   └── list-motions.ps1
@@ -200,6 +206,7 @@ bandit-soma-integration/
 │   └── check_registry.py
 ├── docs/
 │   ├── first-retarget.md
+│   ├── bring-your-own-bvh.md
 │   └── troubleshooting.md
 ├── CONTRIBUTING.md
 ├── SOMA_UPSTREAM_COMMIT.txt

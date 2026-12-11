@@ -3,16 +3,31 @@ param(
     [ValidateSet('Converter', 'Configurator')]
     [string]$Mode = 'Converter'
 )
+
 $ErrorActionPreference = 'Stop'
-if (-not (Get-Command uv -ErrorAction SilentlyContinue)) { throw 'uv not found in PATH. Install uv, then open a fresh PowerShell.' }
-if (-not (Test-Path (Join-Path $SomaPath 'app\bvh_to_csv_converter.py'))) { throw "SOMA path invalid: $SomaPath" }
-$scriptFile = if ($Mode -eq 'Converter') { 'app/bvh_to_csv_converter.py' } else { 'app/tools/robot_config_generator.py' }
-# The flags below fixed libmathdx/cuBLASDx tiled GEMM compilation on our GTX 1060 (sm_61).
-$pythonCode = 'import runpy, sys, warp as wp; wp.config.enable_mathdx_gemm = False; wp.config.enable_mathdx_solver = False; script = sys.argv[1]; sys.argv = [script, "--viewer", "gl"] + (["--config", "assets/default_bvh_to_csv_converter_config.json"] if script.endswith("bvh_to_csv_converter.py") else []); runpy.run_path(script, run_name="__main__")'
-Push-Location $SomaPath
+
+if (-not (Get-Command uv -ErrorAction SilentlyContinue)) {
+    throw 'uv not found in PATH. Install uv and reopen PowerShell.'
+}
+
+$SomaPath = [System.IO.Path]::GetFullPath($SomaPath)
+$entry = Join-Path $SomaPath 'app\bvh_to_csv_converter.py'
+if (-not (Test-Path -LiteralPath $entry)) {
+    throw "SOMA path invalid: $SomaPath"
+}
+
+# A real Python file avoids Windows PowerShell stripping quotes from python -c.
+$runner = Join-Path $PSScriptRoot 'run_soma.py'
+if (-not (Test-Path -LiteralPath $runner)) {
+    throw "Missing launcher helper: $runner"
+}
+
+Push-Location -LiteralPath $SomaPath
 try {
-    & uv run python -c $pythonCode $scriptFile
-    if ($LASTEXITCODE -ne 0) { throw "SOMA viewer exited with code $LASTEXITCODE" }
+    & uv run python $runner --mode $Mode
+    if ($LASTEXITCODE -ne 0) {
+        throw "SOMA viewer exited with code $LASTEXITCODE"
+    }
 } finally {
     Pop-Location
 }
