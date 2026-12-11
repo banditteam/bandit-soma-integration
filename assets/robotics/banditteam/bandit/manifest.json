@@ -1,0 +1,9 @@
+{
+    "name": "bandit",
+    "desc": {
+        "urdf_path": "desc/bandit_soma.urdf"
+    },
+    "retarget_configs": {
+        "soma": "configs/soma_to_bandit_retargeter_config.json"
+    }
+}
